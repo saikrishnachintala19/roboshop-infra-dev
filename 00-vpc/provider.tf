@@ -6,7 +6,7 @@ terraform {                         # Starts Terraform's own settings.
     }                               # Ends the "aws" provider requirement.
   }                                 # Ends the required_providers block. 
   backend "s3" {
-    bucket       = "krishna-tfvar-dev"
+    bucket       = "krishna-tfvars-dev"
     key          = "vpc.tfstate"
     region       = "us-east-1"
     encrypt      = true
