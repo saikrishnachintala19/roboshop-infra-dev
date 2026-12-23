@@ -8,7 +8,7 @@ terraform {                         # Starts Terraform's own settings.
   backend "s3" {
     bucket       = "krishna-tfvars-dev"
     key          = "vpc.tfstate"
-    region       = "us-east-1"
+    region       = "ap-southeast-2"
     encrypt      = true
     use_lockfile = true
   } 
@@ -16,5 +16,5 @@ terraform {                         # Starts Terraform's own settings.
 
 provider "aws" {                    # Starts configuration for the "aws" provider.
   # Configuration options           # Comment only; Terraform ignores it.
-  region = "us-east-1"              # Uses the US East (N. Virginia) AWS region.
+  region = "ap-southeast-2"              # Uses the US East (N. Virginia) AWS region.
 }                                   # Ends the provider configuration.
