@@ -8,7 +8,7 @@ terraform {                         # Starts Terraform's own settings.
   backend "s3" {
     bucket       = "krishna-tfvars-dev"
     key          = "sg.tfstate"
-    region       = "us-east-1"
+    region       = "ap-southeast-2"
     encrypt      = true
     use_lockfile = true
   } 
