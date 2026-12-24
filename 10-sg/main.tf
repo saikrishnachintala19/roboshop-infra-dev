@@ -17,9 +17,14 @@
 module "sg" {
     count = length(var.sg_names)
     source = "git::https://github.com/saikrishnachintala19/terraform-aws-sg.git?ref=main"
+    # ISSUE: Use the exact input names declared by the downloaded remote module.
     project = var.project
     environment= var.environment
-    Sg_name     = replace(var.sg_names[count.index],"_","-") #we using this we replace like replace(string,substring,replacement)
+    # ISSUE: The module variables.tf currently declares "sg_name" (lowercase s).
+    # It should be: sg_name = replace(var.sg_names[count.index], "_", "-")
+    Sg_name     = replace(var.sg_names[count.index],"_","-")
+    # ISSUE: locals.tf defines local.name, not local.vpc_id.
+    # It should use local.name, or locals.tf should define vpc_id.
     vpc_id= local.vpc_id
   
 }
