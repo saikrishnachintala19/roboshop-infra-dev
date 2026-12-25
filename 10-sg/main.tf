@@ -22,9 +22,9 @@ module "sg" {
     environment= var.environment
     # ISSUE: The module variables.tf currently declares "sg_name" (lowercase s).
     # It should be: sg_name = replace(var.sg_names[count.index], "_", "-")
-    Sg_name     = replace(var.sg_names[count.index],"_","-")
+    sg_name     = replace(var.sg_names[count.index],"_","-")
     # ISSUE: locals.tf defines local.name, not local.vpc_id.
     # It should use local.name, or locals.tf should define vpc_id.
-    vpc_id= local.vpc_id
+    vpc_id= local.name
   
 }
