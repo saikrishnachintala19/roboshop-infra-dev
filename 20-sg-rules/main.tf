@@ -166,7 +166,7 @@ resource "aws_vpc_security_group_ingress_rule" "cart_sg_backend_alb" {
   to_port     = 8080
 }
 
-resource "aws_vpc_security_group_ingress_rule" "catalogue_sg_bastion" {
+resource "aws_vpc_security_group_ingress_rule" "cart_sg_bastion" {
   security_group_id = local.cart_sg_id #destination where you are creating the rule 
   referenced_security_group_id = local.bastion_sg_id #source ,where is traffic coming from
   from_port   = 8080
