@@ -8,3 +8,4 @@ locals {
       terraform= true
       Name= "${var.project}-${var.environment}-bastion"
 }
+}
