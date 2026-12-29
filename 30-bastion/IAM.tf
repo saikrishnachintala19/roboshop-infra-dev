@@ -17,9 +17,7 @@ resource "aws_iam_role" "bastion" {
     ]
   })
 
-  tags = {
-    tag-key = local.common_tags
-  }
+  tags = local.common_tags
 }
 
 resource "aws_iam_role_policy_attachment" "bastion" {
