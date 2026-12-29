@@ -7,7 +7,7 @@ resource "aws_instance" "bastion" {
   iam_instance_profile = aws_iam_instance_profile.bastion.name
 
   # we are going to run terraform commands from this instance ,so it needs more disk
-  
+  key_name = "roboshop-bastion-key"
   root_block_device {
     volume_size           = 50
     volume_type           = "gp3"
