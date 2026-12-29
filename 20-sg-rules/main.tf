@@ -279,3 +279,11 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_alb_sg_public_https" {
   ip_protocol = "tcp"
   to_port     = 443
 }
+
+resource "aws_vpc_security_group_ingress_rule" "bastion_sg_myip" {
+  security_group_id = local.bastion_sg_id #destination where you are creating the rule 
+  cidr_ipv4 = trimspace(data.http.my_ipv4.response_body) #source ,where is traffic coming from
+  from_port   = 22
+  ip_protocol = "tcp"
+  to_port     = 22
+}
