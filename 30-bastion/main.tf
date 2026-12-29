@@ -7,6 +7,7 @@ resource "aws_instance" "bastion" {
   iam_instance_profile = aws_iam_instance_profile.bastion.name
 
   # we are going to run terraform commands from this instance ,so it needs more disk
+    user_data = templatefile("${path.module}/bastion.sh.tftpl", {})
   key_name = "roboshop-bastion-key"
   root_block_device {
     volume_size           = 50
