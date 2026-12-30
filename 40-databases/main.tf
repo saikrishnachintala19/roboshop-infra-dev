@@ -13,8 +13,8 @@ resource "terraform_data" "bootstrap" {
   connection {
     type        = "ssh"
     user        = "ec2-user"
-    host        = aws_instance.mongodb.public_ip
-    private_key = file("${path.module}/../30-bastion/roboshop-bastion-key.pem")
+    host        = aws_instance.mongodb.private_ip
+    private_key = file("${path.module}/roboshop-bastion-key.pem")
   }
   
    # Copy a local file to the remote server
