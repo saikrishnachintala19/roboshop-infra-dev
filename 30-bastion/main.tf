@@ -4,7 +4,7 @@ resource "aws_instance" "bastion" {
   instance_type               = "t3.small"
   subnet_id                   = local.public_subnet_id
   associate_public_ip_address = true
-  key_name                    = "roboshop-bastion-key"
+  key_name                    = var.bastion_key_name
   iam_instance_profile        = aws_iam_instance_profile.bastion.name
   vpc_security_group_ids      = [local.bastion_sg_id]
   tags                        = local.common_tags
