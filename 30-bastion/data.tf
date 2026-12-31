@@ -28,8 +28,8 @@ data "aws_ami" "rhel9" {
   }
 }
 
-data "aws_ssm_parameter" "database_subnet_ids" {
-  name = "/${var.project}/${var.environment}/database_subnet_ids"
+data "aws_ssm_parameter" "public_subnet_ids" {
+  name = "/${var.project}/${var.environment}/public_subnet_ids"
 }
 
 
