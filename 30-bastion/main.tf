@@ -5,6 +5,7 @@ resource "aws_instance" "bastion" {
   subnet_id                   = local.public_subnet_id
   associate_public_ip_address = true
   key_name                    = "roboshop-bastion-key"
+  iam_instance_profile        = aws_iam_instance_profile.bastion.name
   vpc_security_group_ids      = [local.bastion_sg_id]
   tags                        = local.common_tags
 }
