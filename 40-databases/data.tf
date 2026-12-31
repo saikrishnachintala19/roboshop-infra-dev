@@ -36,15 +36,3 @@ data "aws_ssm_parameter" "database_subnet_ids" {
 data "aws_ssm_parameter" "mongodb_sg_id" {
   name = "/${var.project}/${var.environment}/mongodb_sg_id"
 }
-
-data "aws_instance" "bastion" {
-  filter {
-    name   = "tag:Name"
-    values = ["${var.project}-${var.environment}-bastion"]
-  }
-
-  filter {
-    name   = "instance-state-name"
-    values = ["running"]
-  }
-}
